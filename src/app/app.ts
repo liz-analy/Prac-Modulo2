@@ -1,0 +1,15 @@
+import { Component, signal } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
+
+import { Stock } from "./pages/stock/Stock";
+import { Sidebar } from './pages/sidebar/sidebar';
+
+@Component({
+  selector: 'app-root',
+  imports: [RouterOutlet, Sidebar],
+  templateUrl: './app.html',
+  styleUrl: './app.css'
+})
+export class App {
+  protected readonly title = signal('enterpriseSystem');
+}

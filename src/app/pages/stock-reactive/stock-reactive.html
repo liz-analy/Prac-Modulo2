@@ -1,0 +1,63 @@
+<h1 class="text-center">{{stockTitle()}}</h1>
+<hr>
+<div class="row m-5">
+
+    <div class="col-md-6 ">
+        <h4 class="mb-3 text-center">Registar Producto</h4>
+
+      <form [formGroup]="myForm" (ngSubmit)="onSubmit()" autocomplete="off">
+
+        <div class="mb-3">
+          <label class="form-label">Producto</label>
+          <input type="text" class="form-control" placeholder="Nombre del producto" formControlName="product" (focus)="myForm.get('product')?.reset()">
+          <div *ngIf="myForm.get('product')?.invalid && myForm.get('product')?.touched" class="text-danger small mt-1">
+            Ingrese un nombre válido (mínimo 2 caracteres)
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Cantidad</label>
+          <input type="number" class="form-control" placeholder="Cantidad" formControlName="cuantity" (focus)="myForm.get('cuantity')?.reset()">
+          <div *ngIf="myForm.get('cuantity')?.invalid && myForm.get('cuantity')?.touched" class="text-danger small mt-1">
+            Ingrese una cantidad válida (mayor a 0)
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Existencia</label>
+          <input type="number" class="form-control" placeholder="Existencia" formControlName="existance" (focus)="myForm.get('existance')?.reset()">
+          <div *ngIf="myForm.get('existance')?.invalid && myForm.get('existance')?.touched" class="text-danger small mt-1">
+            Ingrese una existencia válida (0 o más)
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-30 " [disabled]="myForm.invalid">
+          Guardar
+        </button>
+
+      </form>
+    </div>
+
+    <div class="col-md-6">
+      <h4 class="mb-3 text-center">Lista de Productos</h4>
+      <table class="table table-hover table-bordered text-center">
+    <thead class="table-warning">
+      <tr>
+        <th>Producto</th>
+        <th>Cantidad</th>
+        <th>Existencia</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let stock of reactiveStockList()">
+        <td>{{ stock.name }}</td>
+        <td>{{ stock.cuantity }}</td>
+        <td>{{ stock.existance ?? '-' }}</td>
+      </tr>
+    </tbody>
+  </table>
+    </div>
+
+
+  </div>
